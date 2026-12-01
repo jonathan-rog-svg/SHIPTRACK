@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIPTRACK | Tambah Pengiriman</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #101c36;
+            color: white;
+            padding: 22px 5%;
+        }
+
+        header h1 {
+            font-size: 26px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #a9b8d0;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+        }
+
+        .form-title {
+            margin-bottom: 28px;
+        }
+
+        .form-title h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .form-title p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 19px 0 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px #2563eb18;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .pesan {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        button, .btn-back {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            flex: 1;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-back {
+            background: #e8efff;
+            color: #2563eb;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .form-card {
+                padding: 23px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SHIPTRACK</h1>
+    <p>Sistem Informasi Manajemen Pengiriman Barang</p>
+</header>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <div class="form-title">
+            <h2>Tambah Pengiriman</h2>
+            <p>Masukkan informasi pengiriman barang dengan lengkap.</p>
+        </div>
+
+        {% if pesan %}
+            <div class="pesan">{{ pesan }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Nomor Resi</label>
+            <input type="text" name="nomor_resi"
+                   placeholder="Contoh: STK001" required>
+
+            <label>Nama Pengirim</label>
+            <input type="text" name="nama_pengirim"
+                   placeholder="Masukkan nama pengirim" required>
+
+            <label>Nama Penerima</label>
+            <input type="text" name="nama_penerima"
+                   placeholder="Masukkan nama penerima" required>
+
+            <label>Alamat Tujuan</label>
+            <textarea name="alamat_tujuan"
+                      placeholder="Masukkan alamat lengkap penerima"
+                      required></textarea>
+
+            <label>Nama Barang</label>
+            <input type="text" name="nama_barang"
+                   placeholder="Contoh: Elektronik, Pakaian, Dokumen"
+                   required>
+
+            <div class="form-actions">
+                <a href="/" class="btn-back">Kembali</a>
+                <button type="submit">Simpan Pengiriman</button>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    SHIPTRACK &copy; 2026 | Sistem Informasi Manajemen Pengiriman Barang
+</footer>
+
+</body>
+</html>

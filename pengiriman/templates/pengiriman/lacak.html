@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIPTRACK | Lacak Pengiriman</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #101c36;
+            color: white;
+            padding: 22px 5%;
+        }
+
+        header h1 {
+            font-size: 26px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #a9b8d0;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .search-card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+            text-align: center;
+        }
+
+        .search-card h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .search-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-form input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px #2563eb18;
+        }
+
+        .search-form button {
+            padding: 14px 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .search-form button:hover {
+            background: #1d4ed8;
+        }
+
+        .message {
+            margin-top: 22px;
+            padding: 14px;
+            border-radius: 8px;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 14px;
+        }
+
+        .result-card {
+            background: white;
+            margin-top: 25px;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #edf0f5;
+            margin-bottom: 20px;
+        }
+
+        .result-header h3 {
+            font-size: 19px;
+        }
+
+        .resi {
+            color: #2563eb;
+            font-weight: 700;
+            margin-top: 7px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-diproses {
+            background: #fff7e6;
+            color: #b7791f;
+        }
+
+        .status-dikirim {
+            background: #e8efff;
+            color: #2563eb;
+        }
+
+        .status-selesai {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .detail-item span {
+            display: block;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .detail-item strong {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 18px;
+            background: #e8efff;
+            color: #2563eb;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            background: #dbe7ff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 550px) {
+            .search-card, .result-card {
+                padding: 23px;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SHIPTRACK</h1>
+    <p>Sistem Informasi Manajemen Pengiriman Barang</p>
+</header>
+
+<div class="container">
+
+    <div class="search-card">
+
+        <h2>Lacak Pengiriman Anda</h2>
+
+        <p>
+            Masukkan nomor resi untuk mengetahui informasi
+            dan status pengiriman barang.
+        </p>
+
+        <form method="GET" class="search-form">
+            <input
+                type="text"
+                name="nomor_resi"
+                placeholder="Masukkan nomor resi..."
+                value="{{ nomor_resi }}"
+                required
+            >
+
+            <button type="submit">Lacak Sekarang</button>
+        </form>
+
+        {% if pesan %}
+            <div class="message">
+                {{ pesan }}
+            </div>
+        {% endif %}
+
+    </div>
+
+    {% if hasil %}
+
+    <div class="result-card">
+
+        <div class="result-header">
+            <div>
+                <h3>Informasi Pengiriman</h3>
+                <div class="resi">
+                    Nomor Resi: {{ hasil.nomor_resi }}
+                </div>
+            </div>
+
+            <div>
+                {% if hasil.status == 'Diproses' %}
+                    <span class="status status-diproses">
+                        Diproses
+                    </span>
+                {% elif hasil.status == 'Dikirim' %}
+                    <span class="status status-dikirim">
+                        Dikirim
+                    </span>
+                {% elif hasil.status == 'Selesai' %}
+                    <span class="status status-selesai">
+                        Selesai
+                    </span>
+                {% else %}
+                    <span class="status">{{ hasil.status }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="details">
+
+            <div class="detail-item">
+                <span>Nama Pengirim</span>
+                <strong>{{ hasil.nama_pengirim }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Nama Penerima</span>
+                <strong>{{ hasil.nama_penerima }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Nama Barang</span>
+                <strong>{{ hasil.nama_barang }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Tanggal Pengiriman</span>
+                <strong>{{ hasil.tanggal_pengiriman }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Alamat Tujuan</span>
+                <strong>{{ hasil.alamat_tujuan }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <a href="/" class="back">
+        ← Kembali ke Dashboard
+    </a>
+
+</div>
+
+<footer>
+    SHIPTRACK &copy; 2026 | Sistem Informasi Manajemen Pengiriman Barang
+</footer>
+
+</body>
+</html>
